@@ -13,7 +13,7 @@ The class's specification of a render farm: how a controller shares out the rend
 | Run report | `rfc/06-run-report.md` | 06 |
 | Acceptance | `rfc/07-acceptance.md` | 07 |
 
-`client/` holds what the client sent. `conformance/` holds the test scenes, and the images every worker must reproduce.
+`client/` holds what the client sent, and its gateway. `conformance/` holds the test scenes, and the images every worker must reproduce.
 
 ## Status
 
