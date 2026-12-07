@@ -1,4 +1,4 @@
-# N. Scene File Format
+# N. Title
 
 Status: Draft
 
@@ -16,8 +16,8 @@ Status: Draft
 
 The rules, with MUST, SHOULD and MAY.
 
-- The scene format MUST be JSON.
-
 ## Examples
 
 ## Rationale
+
+Why these choices, and what else was considered.
