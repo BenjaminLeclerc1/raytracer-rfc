@@ -69,6 +69,7 @@ During the render, the controller MUST show who is connected and how far the ren
 | `left <id> <reason>` | The worker's connection is closed. `<reason>` is its `left_reason` (section 6.4.3) |
 | `progress <kept>/<tasks>` | A task gets its kept attempt. `<kept>` is how many tasks are kept so far, `<tasks>` how many the render has |
 | `summary ...` | Three lines, once `report.json` is on disk. The values are those of the report |
+| `error scene <reason>` | Part 01 refused the scene. There is no run folder (section 6.1) |
 
 `<id>` is the id the controller sent in `welcome`. The controller chooses it, so it MUST NOT contain a space. `<group>` and `<login>` are written as JSON strings, with their quotes: part 03 allows any non-empty string, so a name may contain a space.
 
@@ -174,6 +175,8 @@ The controller MUST hash the bytes as read from disk, not a re-serialised JSON. 
 }
 ```
 
+These hashes are placeholders: `sha256` is the SHA-256 of the three bytes `abc`, and the hash of `monkey.obj` is the SHA-256 of an empty file. A real report hashes the real files.
+
 #### 6.4.3 `workers`
 
 Who took part. One entry per connection the controller sent `welcome` to, in the order of `joined_ms`. A connection refused at `hello` is not a worker and is not listed.
@@ -264,7 +267,7 @@ Bob is lost, and the task is sent again to Alice:
 
 Bob's last message is his `ready`, at 640. The task goes out again 4370 ms later.
 
-Near the end, a slow task is also sent to Bob. Alice finishes first. Bob is still rendering when the image is complete:
+Near the end, a slow task is also sent to Bob. It is the last task of the render. Alice finishes first. Bob is still rendering when the image is complete:
 
 ```json
 "attempts": [
@@ -273,7 +276,7 @@ Near the end, a slow task is also sent to Bob. Alice finishes first. Bob is stil
 ]
 ```
 
-Had Bob's result arrived at 9500, after the render, the controller would not see it. Had it arrived at 8800, before Alice's, Bob's attempt would be `kept` and Alice's `cancelled`. A `late` attempt is one whose result arrives after the task is kept and before the run ends.
+Had Bob's result arrived at 9500, after the render, the controller would not see it. Had it arrived at 8800, before Alice's, Bob's attempt would be `kept`, the run would end at 8800, and Alice's would be `cancelled`. If other tasks were still running, Alice's result at 9000 would arrive after the task is kept and before the run ends, so it would be `late`. A `late` attempt is one whose result arrives after the task is kept and before the run ends.
 
 #### 6.4.6 `totals`
 
